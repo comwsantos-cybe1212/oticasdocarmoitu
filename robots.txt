@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://oticasdocarmoitu.vercel.app/sitemap.xml
+Sitemap: https://www.oticasdocarmoitu.com.br/sitemap.xml
