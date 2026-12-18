@@ -41,7 +41,8 @@ img[style*="height: 480px"]{height:auto !important;aspect-ratio:4/3}
 #promocoes div[style*="gap: 24px"]{gap:20px 16px !important}
 .grife-item{width:150px;padding:10px 12px}.grife-item img{height:70px}
 .grife-fila > img{height:300px !important}
-.roleta img{height:48px !important;margin-right:36px !important}
+.roleta img{height:38px !important;margin-right:32px !important}
+#marcas{padding-top:32px !important;padding-bottom:28px !important}
 #tendencias div:has(> video){flex-wrap:nowrap !important;justify-content:flex-start !important;overflow-x:auto;width:100%;gap:12px !important;scroll-snap-type:x mandatory;padding-bottom:10px}
 #tendencias video{flex:none;width:62vw !important;scroll-snap-align:center}
 #meta div[style*="flex: 1 1 240px"]{flex:1 1 calc(50% - 10px) !important}
