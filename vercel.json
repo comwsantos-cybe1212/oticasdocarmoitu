@@ -1,0 +1,16 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "oticasdocarmoitu.vercel.app" }],
+      "destination": "https://www.oticasdocarmoitu.com.br/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "oticasdocarmoitu.com.br" }],
+      "destination": "https://www.oticasdocarmoitu.com.br/:path*",
+      "permanent": true
+    }
+  ]
+}
