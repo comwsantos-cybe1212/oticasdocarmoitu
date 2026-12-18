@@ -20,6 +20,7 @@
     atual = (i + slides.length) % slides.length;
     slides.forEach(function (s, n) { s.setAttribute('data-on', n === atual ? 'true' : 'false'); });
     pontos.forEach(function (p, n) { p.setAttribute('data-on', n === atual ? 'true' : 'false'); });
+    var hero = d.getElementById('inicio'); if (hero && slides[atual]) hero.style.setProperty('--hero-bg', 'url("' + new URL(slides[atual].getAttribute('src'), location.href).href + '")');
   }
   function rodar() { clearInterval(timer); if (slides.length > 1) timer = setInterval(function () { mostrar(atual + 1); }, 6000); }
   if (slides.length) {

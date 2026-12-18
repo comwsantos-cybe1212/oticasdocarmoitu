@@ -103,3 +103,8 @@ img,video{max-width:100%}
 #grifes .grife-item img{height:72px}
 @media (max-width:640px){#grifes .grife-fila{gap:8px}#grifes .grife-item{padding:8px 8px 6px}#grifes .grife-item img{height:60px}}
 #grifes img[src*="banner-"]{aspect-ratio:18/5;object-fit:cover;height:auto}
+/* banner do topo: nunca ocupa a tela inteira, deixa ver o começo da próxima seção */
+#inicio{aspect-ratio:auto !important;height:min(41.667vw,64vh);min-height:150px}
+#inicio .slide{object-fit:contain;z-index:1}
+#inicio::before{content:"";position:absolute;inset:-40px;background:var(--hero-bg,none) center/cover no-repeat;filter:blur(28px) brightness(.85);opacity:.9;transition:background-image .6s ease}
+#inicio button,#inicio > div:last-of-type{z-index:2}
