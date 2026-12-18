@@ -94,3 +94,11 @@ img,video{max-width:100%}
 .js .reveal.sobe{transform:translateY(56px) scale(.94)}
 .js .reveal.in{opacity:1;transform:none}
 }
+
+/* grifes: todos os óculos à mostra, sem rolagem */
+#grifes .grife-fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;overflow:visible;padding:0;scroll-snap-type:none}
+#grifes .grife-item{width:auto;padding:10px 10px 8px;gap:4px;border-radius:14px}
+#grifes .grife-item span{font-size:10px;letter-spacing:.12em}
+#grifes .grife-item img{height:72px}
+@media (max-width:640px){#grifes .grife-fila{gap:8px}#grifes .grife-item{padding:8px 8px 6px}#grifes .grife-item img{height:60px}}
+#grifes img[src*="banner-"]{aspect-ratio:18/5;object-fit:cover;height:auto}
