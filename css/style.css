@@ -3,7 +3,8 @@ a{color:#111111}a:hover{color:#8A6D0F}
 @keyframes roleta{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){.roleta{animation:none !important}}
 .aba[aria-pressed="true"]{background:#C9A227 !important;color:#111111 !important}
-.grife-fila{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;width:100%}
+.grife-fila{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:6px 0 14px;width:100%}
+.js .grife-fila .reveal,.js .grife-fila .reveal.in{transform:none}
 .grife-item{flex:none;width:200px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;box-sizing:border-box;padding:14px 16px;border:none;border-radius:20px;background:#FFFFFF;font:inherit;text-align:left;cursor:pointer}
 .grife-item span{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#6B5510}
 .grife-item img{display:block;width:100%;height:96px;object-fit:contain}
