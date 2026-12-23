@@ -146,13 +146,16 @@ section > div[aria-hidden="true"]{display:block !important;transform:scale(.55) 
 #grifes .grife-item{padding:8px 8px 6px;border-radius:12px}
 #grifes .grife-item img{height:58px}
 
-/* promoções como na web: ícone, título e descrição em 2 colunas */
-#promocoes div[style*="gap: 24px"]{gap:22px 14px !important}
-#promocoes div[style*="flex: 1 1 230px"] > div:last-child{display:block !important;font-size:12.5px !important;line-height:1.4;color:#555 !important}
-#promocoes div[style*="flex: 1 1 230px"] > div:first-child{width:40px !important;height:40px !important;border-radius:10px !important}
-#promocoes div[style*="flex: 1 1 230px"] > div:first-child svg{width:20px;height:20px}
-#promocoes div[style*="flex: 1 1 230px"] > div:nth-child(2){font-size:9.5px !important;margin-top:4px !important}
-#promocoes div[style*="flex: 1 1 230px"] > div:nth-child(3){font-size:15px !important}
+/* promoções: as quatro lado a lado, como na web */
+#promocoes{padding-top:28px !important;padding-bottom:28px !important}
+#promocoes div[style*="gap: 40px"]{gap:20px !important}
+#promocoes div[style*="gap: 24px"]{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px !important}
+#promocoes div[style*="flex: 1 1 230px"]{align-items:center !important;text-align:center;gap:4px !important}
+#promocoes div[style*="flex: 1 1 230px"] > div:first-child{width:38px !important;height:38px !important;border-radius:10px !important}
+#promocoes div[style*="flex: 1 1 230px"] > div:first-child svg{width:19px;height:19px}
+#promocoes div[style*="flex: 1 1 230px"] > div:nth-child(2){order:3;margin-top:0 !important;font-size:8.5px !important;letter-spacing:.06em !important;line-height:1.25}
+#promocoes div[style*="flex: 1 1 230px"] > div:nth-child(3){order:2;margin-top:4px;font-size:12.5px !important;line-height:1.2 !important}
+#promocoes div[style*="flex: 1 1 230px"] > div:last-child{display:none !important}
 #marcas h2{font-size:17px !important;white-space:nowrap}
 html,body{overflow-x:hidden}
 
