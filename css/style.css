@@ -108,3 +108,96 @@ img,video{max-width:100%}
 #inicio .slide{object-fit:contain;z-index:1}
 #inicio::before{content:"";position:absolute;inset:-40px;background:var(--hero-bg,none) center/cover no-repeat;filter:blur(28px) brightness(.85);opacity:.9;transition:background-image .6s ease}
 #inicio button,#inicio > div:last-of-type{z-index:2}
+
+/* ===== barras de rolagem discretas ===== */
+html{scrollbar-width:thin;scrollbar-color:rgba(201,162,39,.6) transparent}
+::-webkit-scrollbar{width:8px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(201,162,39,.55);border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:#C9A227}
+.grife-fila,#tendencias div:has(> video),#grifes div[style*="flex: 1 1 100%"]{scrollbar-width:thin;scrollbar-color:rgba(201,162,39,.5) rgba(201,162,39,.12)}
+.grife-fila::-webkit-scrollbar,#tendencias div:has(> video)::-webkit-scrollbar,#grifes div[style*="flex: 1 1 100%"]::-webkit-scrollbar{height:3px}
+.grife-fila::-webkit-scrollbar-track,#tendencias div:has(> video)::-webkit-scrollbar-track,#grifes div[style*="flex: 1 1 100%"]::-webkit-scrollbar-track{background:rgba(201,162,39,.12);border-radius:999px;margin:0 16px}
+
+/* animação suave também com "reduzir movimento" ligado: só esmaecer, sem deslocar */
+@media (prefers-reduced-motion: reduce){
+.js .reveal{opacity:0;transition:opacity .6s ease;transition-delay:var(--d,0ms)}
+.js .reveal.in{opacity:1}
+}
+
+/* ===== celular: mais parecido com a versão web e com menos rolagem ===== */
+@media (max-width:640px){
+section:not(#inicio):not(#meta){padding:36px 16px !important}
+section > div[aria-hidden="true"]{display:block !important;transform:scale(.55) rotate(18deg) !important;opacity:.85}
+#promocoes div[style*="gap: 40px"],#grifes div[style*="gap: 40px"],#tendencias div[style*="gap: 40px"],#modelos div[style*="gap: 40px"]{gap:24px !important}
+#grifes h2{font-size:28px !important}
+#grifes p,#tendencias p{font-size:15px !important}
+.grife-item:active{transform:scale(.96)}
+
+/* grifes lado a lado, deslizando como um carrossel */
+#grifes div[style*="flex: 1 1 100%"]{flex-wrap:nowrap !important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px !important;padding-bottom:14px;overscroll-behavior-x:contain}
+#grifes div[style*="flex: 1 1 340px"]{flex:0 0 84% !important;scroll-snap-align:center}
+#grifes div[style*="gap: 24px"]::after{content:"Deslize para ver Prada, Swarovski e Persol  →";flex-basis:100%;text-align:center;font-size:12px;letter-spacing:.08em;color:#C9A227;margin-top:-6px}
+
+/* tendências: dois vídeos por tela */
+#tendencias video{width:46vw !important;border-radius:18px !important}
+#tendencias div:has(> video){padding:0 0 12px !important}
+
+/* Meta: introdução com a foto ao lado do título */
+#meta > div[style*="margin: 0 auto"][style*="gap: 48px"]{display:grid !important;grid-template-columns:1fr 132px;gap:10px 14px !important;align-items:center}
+#meta > div[style*="margin: 0 auto"][style*="gap: 48px"] > div:first-child{display:contents !important}
+#meta > div[style*="margin: 0 auto"][style*="gap: 48px"] > div:first-child > *{grid-column:1 / -1}
+#meta > div[style*="margin: 0 auto"][style*="gap: 48px"] > div:first-child > div:first-child{grid-column:1;grid-row:1;justify-self:start}
+#meta > div[style*="margin: 0 auto"][style*="gap: 48px"] > div:first-child > h2{grid-column:1;grid-row:2;font-size:26px !important}
+#meta div[style*="height: 340px"]{grid-column:2;grid-row:1 / span 2;height:132px !important}
+#meta div[style*="height: 340px"] > div{display:block !important;width:132px !important;height:132px !important;margin:-66px 0 0 -66px !important}
+#meta img[style*="width: 330px"]{width:118px !important;border-width:3px !important}
+#meta > div[style*="margin: 0 auto"][style*="gap: 48px"] p{font-size:15px !important}
+
+/* "O que eles fazem": 4 por linha, só ícone e nome */
+#meta div[style*="gap: 28px"]{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 8px !important;margin-top:24px !important}
+#meta div[style*="flex: 1 1 240px"]{align-items:center;text-align:center;gap:8px !important}
+#meta div[style*="flex: 1 1 240px"] > div:first-child{width:46px !important;height:46px !important}
+#meta div[style*="flex: 1 1 240px"] > div:first-child svg{width:22px;height:22px}
+#meta div[style*="flex: 1 1 240px"] > div:nth-child(2){font-size:11.5px !important;line-height:1.25;font-weight:600 !important}
+#meta div[style*="margin: 56px auto 0"]{margin-top:36px !important}
+
+/* ligações: imagem e texto lado a lado */
+#meta div[style*="margin: 72px auto 0"]:not([style*="padding-top"]){flex-wrap:nowrap !important;gap:14px !important;align-items:center !important}
+#meta img[src*="chamadas"]{flex:0 0 38% !important;width:38% !important;border-radius:16px !important}
+#meta div[style*="flex: 1 1 360px"]{gap:10px !important}
+#meta div[style*="flex: 1 1 360px"] h3{font-size:19px !important}
+#meta div[style*="flex: 1 1 360px"] p{font-size:13.5px}
+#meta button{min-height:42px !important;padding:9px 18px !important;font-size:14px !important}
+
+/* Ray-Ban Meta e Oakley Meta: foto ao lado do produto, alternando como na web */
+#meta div[style*="padding-top: 72px"]{display:grid !important;grid-template-columns:44% 1fr;gap:8px 14px !important;align-items:center;padding-top:32px !important;margin-top:32px !important}
+#meta div[style*="padding-top: 72px"] > div{display:contents !important}
+#meta div[style*="padding-top: 72px"] > img{grid-column:1;grid-row:1 / span 3;height:100% !important;min-height:210px;aspect-ratio:auto !important;border-radius:18px !important}
+#meta div[style*="padding-top: 72px"] > div > *{grid-column:2}
+#meta div[style*="padding-top: 72px"] > div > div[style*="height: 200px"]{grid-row:1;height:110px !important}
+#meta div[style*="padding-top: 72px"] > div > div[style*="height: 200px"] > div{width:100px !important;height:100px !important;margin:-50px 0 0 -50px !important}
+#meta div[style*="padding-top: 72px"] > div > div[style*="height: 200px"] > img{max-height:80px !important;max-width:100% !important}
+#meta div[style*="padding-top: 72px"] > div > div[style*="text-transform"]{grid-row:2;justify-self:start;font-size:10px !important}
+#meta div[style*="padding-top: 72px"] > div > h3{grid-row:3;align-self:start;font-size:22px !important}
+#meta div[style*="padding-top: 72px"] > div > p,#meta div[style*="padding-top: 72px"] > div > button{grid-column:1 / -1;font-size:14px}
+#meta div[style*="padding-top: 72px"] > div > button{justify-self:start}
+#meta div[style*="wrap-reverse"][style*="padding-top: 72px"]{grid-template-columns:1fr 44%}
+#meta div[style*="wrap-reverse"][style*="padding-top: 72px"] > img{grid-column:2}
+#meta div[style*="wrap-reverse"][style*="padding-top: 72px"] > div > *{grid-column:1}
+#meta div[style*="wrap-reverse"][style*="padding-top: 72px"] > div > p,#meta div[style*="wrap-reverse"][style*="padding-top: 72px"] > div > button{grid-column:1 / -1}
+
+/* modelos: formas douradas de volta atrás das fotos */
+#modelos div[style*="height: 360px"] > div{display:block !important;width:84px !important;height:84px !important;margin:-42px 0 0 -42px !important;left:62% !important;top:62% !important}
+#modelos div[style*="height: 360px"] img{position:relative}
+#modelos .grife-fila > img{height:240px !important}
+#modelos div[style*="gap: 56px"]{gap:28px !important}
+#modelos img[src*="banner-armacoes"]{border-radius:16px !important}
+
+/* contato: colunas em grade */
+#contato > div:first-child{display:grid !important;grid-template-columns:1fr 1fr;gap:28px 18px !important}
+#contato > div:first-child > div:first-child{grid-column:1 / -1;flex-direction:row !important;align-items:center;justify-content:space-between}
+#contato img[src*="logo"]{height:58px !important}
+#contato > div:first-child > div:nth-child(2){grid-column:1 / -1}
+}
+@media (max-width:640px){#meta > div[style*="margin: 0 auto"][style*="gap: 48px"] > div:first-child > button{justify-self:start}}

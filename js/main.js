@@ -57,10 +57,11 @@
     videos.forEach(function (v) { vo.observe(v); });
 
     // animações ao rolar
-    if (!reduce) {
+    {
       html.classList.add('js');
       var alvo = 'section img:not(.slide), section video, section h2, section h3, .grife-item';
       var sobe = '#meta div[style*="flex: 1 1 240px"], #promocoes div[style*="flex: 1 1 230px"], #diferenciais div[style*="flex: 1 1 280px"]';
+      var celular = window.matchMedia && matchMedia('(max-width: 640px)').matches;
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
       }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
@@ -68,9 +69,13 @@
         if (el.closest('.roleta') || el.closest('#inicio') || el.closest('.modal')) return;
         el.classList.add('reveal'); io.observe(el);
       });
+      // itens das grifes entram em sequência
+      d.querySelectorAll('.grife-fila').forEach(function (f) {
+        Array.prototype.forEach.call(f.children, function (el, i) { el.style.setProperty('--d', (i % 6) * 60 + 'ms'); });
+      });
       d.querySelectorAll(sobe).forEach(function (el) {
         var i = Array.prototype.indexOf.call(el.parentNode.children, el);
-        el.classList.add('reveal', 'sobe'); el.style.setProperty('--d', (i % 4) * 110 + 'ms'); io.observe(el);
+        el.classList.add('reveal', 'sobe'); el.style.setProperty('--d', (i % 4) * (celular ? 80 : 110) + 'ms'); io.observe(el);
       });
     }
   } else { videos.forEach(tocar); }
