@@ -115,9 +115,11 @@ html{scrollbar-width:thin;scrollbar-color:rgba(201,162,39,.6) transparent}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:rgba(201,162,39,.55);border-radius:999px}
 ::-webkit-scrollbar-thumb:hover{background:#C9A227}
-.grife-fila,#tendencias div:has(> video),#grifes div[style*="flex: 1 1 100%"]{scrollbar-width:thin;scrollbar-color:rgba(201,162,39,.5) rgba(201,162,39,.12)}
-.grife-fila::-webkit-scrollbar,#tendencias div:has(> video)::-webkit-scrollbar,#grifes div[style*="flex: 1 1 100%"]::-webkit-scrollbar{height:3px}
-.grife-fila::-webkit-scrollbar-track,#tendencias div:has(> video)::-webkit-scrollbar-track,#grifes div[style*="flex: 1 1 100%"]::-webkit-scrollbar-track{background:rgba(201,162,39,.12);border-radius:999px;margin:0 16px}
+
+.grife-abas{display:none}
+.grife-fila,#tendencias div:has(> video){scrollbar-width:thin;scrollbar-color:rgba(201,162,39,.5) rgba(201,162,39,.12)}
+.grife-fila::-webkit-scrollbar,#tendencias div:has(> video)::-webkit-scrollbar{height:3px}
+.grife-fila::-webkit-scrollbar-track,#tendencias div:has(> video)::-webkit-scrollbar-track{background:rgba(201,162,39,.12);border-radius:999px;margin:0 16px}
 
 /* animação suave também com "reduzir movimento" ligado: só esmaecer, sem deslocar */
 @media (prefers-reduced-motion: reduce){
@@ -134,10 +136,25 @@ section > div[aria-hidden="true"]{display:block !important;transform:scale(.55) 
 #grifes p,#tendencias p{font-size:15px !important}
 .grife-item:active{transform:scale(.96)}
 
-/* grifes lado a lado, deslizando como um carrossel */
-#grifes div[style*="flex: 1 1 100%"]{flex-wrap:nowrap !important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px !important;padding-bottom:14px;overscroll-behavior-x:contain}
-#grifes div[style*="flex: 1 1 340px"]{flex:0 0 84% !important;scroll-snap-align:center}
-#grifes div[style*="gap: 24px"]::after{content:"Deslize para ver Prada, Swarovski e Persol  →";flex-basis:100%;text-align:center;font-size:12px;letter-spacing:.08em;color:#C9A227;margin-top:-6px}
+/* grifes: abas Prada / Swarovski / Persol, uma grife por vez */
+.grife-abas{flex-basis:100%;display:flex;justify-content:center;gap:8px;margin-bottom:-6px}
+.grife-abas .aba{flex:1 1 0;min-height:40px;padding:8px 6px;border-radius:999px;border:1px solid rgba(201,162,39,.6);background:transparent;color:#E6E6E6;font:inherit;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+#grifes .grife-off{display:none !important}
+#grifes .grife-in{animation:surgir .45s ease both}
+#grifes img[src*="banner-"]{aspect-ratio:18/5 !important;object-fit:cover;border-radius:14px !important}
+#grifes .grife-fila{gap:8px}
+#grifes .grife-item{padding:8px 8px 6px;border-radius:12px}
+#grifes .grife-item img{height:58px}
+
+/* promoções como na web: ícone, título e descrição em 2 colunas */
+#promocoes div[style*="gap: 24px"]{gap:22px 14px !important}
+#promocoes div[style*="flex: 1 1 230px"] > div:last-child{display:block !important;font-size:12.5px !important;line-height:1.4;color:#555 !important}
+#promocoes div[style*="flex: 1 1 230px"] > div:first-child{width:40px !important;height:40px !important;border-radius:10px !important}
+#promocoes div[style*="flex: 1 1 230px"] > div:first-child svg{width:20px;height:20px}
+#promocoes div[style*="flex: 1 1 230px"] > div:nth-child(2){font-size:9.5px !important;margin-top:4px !important}
+#promocoes div[style*="flex: 1 1 230px"] > div:nth-child(3){font-size:15px !important}
+#marcas h2{font-size:17px !important;white-space:nowrap}
+html,body{overflow-x:hidden}
 
 /* tendências: dois vídeos por tela */
 #tendencias video{width:46vw !important;border-radius:18px !important}

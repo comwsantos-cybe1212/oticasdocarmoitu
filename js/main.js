@@ -36,6 +36,38 @@
     }, { passive: true });
   }
 
+  // grifes no celular: abas Prada / Swarovski / Persol
+  var gr = d.getElementById('grifes');
+  if (gr && window.matchMedia && matchMedia('(max-width: 640px)').matches) {
+    var blocos = gr.querySelectorAll('div[style*="flex: 1 1 340px"]');
+    if (blocos.length > 1) {
+      var caixa = blocos[0].parentNode, abas = d.createElement('div'), sel = 0;
+      abas.className = 'grife-abas';
+      var escolher = function (i) {
+        sel = (i + blocos.length) % blocos.length;
+        blocos.forEach(function (b, n) {
+          b.classList.toggle('grife-off', n !== sel);
+          if (n === sel) { b.classList.remove('grife-in'); void b.offsetWidth; b.classList.add('grife-in'); }
+        });
+        abas.querySelectorAll('button').forEach(function (x, n) { x.setAttribute('aria-pressed', n === sel ? 'true' : 'false'); });
+      };
+      blocos.forEach(function (b, i) {
+        var img = b.querySelector('img'), nome = img ? img.alt.split(':')[0].split(' ')[0] : 'Grife ' + (i + 1);
+        var bt = d.createElement('button'); bt.type = 'button'; bt.className = 'aba'; bt.textContent = nome;
+        bt.addEventListener('click', function () { escolher(i); });
+        abas.appendChild(bt);
+      });
+      caixa.parentNode.insertBefore(abas, caixa);
+      escolher(0);
+      var gx = null;
+      caixa.addEventListener('touchstart', function (e) { gx = e.touches[0].clientX; }, { passive: true });
+      caixa.addEventListener('touchend', function (e) {
+        if (gx === null) return; var dx = e.changedTouches[0].clientX - gx; gx = null;
+        if (Math.abs(dx) > 50) escolher(sel + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    }
+  }
+
   // janela "Fale conosco"
   var modal = d.getElementById('fale');
   if (modal) {
